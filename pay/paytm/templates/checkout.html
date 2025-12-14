@@ -1,0 +1,37 @@
+{% extends 'basic.html' %}
+
+{% block title%} checkout page {% endblock %} 
+
+{% block body%} 
+
+<div class="container my-4 col-md-6">
+    <ul class="list-group">
+    </ul>
+
+    <ul class="list-group my-4">
+        <li class="list-group-item total"></li>
+    </ul>
+
+    <button class="btn btn-primary">Proceed  to the payment</button>
+</div>
+
+
+{% endblock %}
+
+{% block script%}
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem('cart'));
+    for (let i in cart.items) {
+        li = document.createElement('li');
+        li.className = 'list-group-item';
+        li.innerText = `${i}: ${cart.items[i]}`;
+        document.querySelector('.list-group').appendChild(li);
+    }
+
+    document.querySelector('.total').innerText = `Total: RS. ${cart.total}`;
+
+</script>
+
+{% endblock %}
